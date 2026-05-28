@@ -13,6 +13,7 @@
 </head>
 <body>
   <main class="app-shell">
+  
     <section class="hero" aria-labelledby="appTitle">
       <div>
         <p class="eyebrow">Plan better. Finish calmly.</p>
@@ -28,17 +29,16 @@
         </div>
       </div>
     </section>
-
-    <section class="todo-panel" aria-label="To-do list">
+  <section class="todo-panel" aria-label="To-do list">
       <form class="task-form" id="taskForm">
         <label class="sr-only" for="taskInput">Task name</label>
         <input id="taskInput" type="text" placeholder="Add a task" maxlength="90" autocomplete="off" required>
 
         <label class="sr-only" for="priorityInput">Priority</label>
         <select id="priorityInput" aria-label="Task priority">
-          <option value="normal">Normal</option>
-          <option value="high">High</option>
-          <option value="low">Low</option>
+          <option value="Normal">Normal</option>
+          <option value="High">High</option>
+          <option value="Low">Low</option>
         </select>
 
         <button class="primary-btn" type="submit">Add Task</button>
@@ -71,13 +71,15 @@
       <ul class="task-list" id="taskList" aria-live="polite"></ul>
 
       <div class="empty-state" id="emptyState">
-        <span>OK</span>
-        <h2>No tasks yet</h2>
+           <span>OK</span>
+     <h2>No tasks yet</h2>
         <p>Add your first task and start building momentum.</p>
       </div>
-    </section>
-  </main>
+  
+    </section></main>
 
   <script src="script.js"></script>
+</body>
+</html>
 </body>
 </html>
