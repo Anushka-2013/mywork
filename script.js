@@ -154,7 +154,7 @@ taskForm.addEventListener("submit", (event) => {
   renderTasks();
 
   taskForm.reset();
-  priorityInput.value = "normal";
+  priorityInput.value = "Normal";
   taskInput.focus();
 });
 
