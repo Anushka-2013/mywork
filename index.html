@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="A clean, fast, and responsive to-do list app for planning daily tasks.">
+  <meta name="description" content="FocusList is a simple free to-do list and task manager for organizing daily tasks, setting priorities, and staying productive.">
   <title>FocusList | To-Do App</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,36 +12,64 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <header class="site-header">
+    <a class="brand-link" href="#appTitle" aria-label="FocusList home">FocusList</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#features">Features</a>
+      <a href="#howItWorks">How it works</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </header>
+
   <main class="app-shell">
-  
     <section class="hero" aria-labelledby="appTitle">
       <div>
-        <p class="eyebrow">Plan better. Finish calmly.</p>
+        <p class="eyebrow">Daily focus board</p>
         <h1 id="appTitle">FocusList</h1>
-        <p class="hero-copy">A simple daily task board that remembers your work, keeps priorities visible, and helps you end the day with a cleaner mind.</p>
+        <p class="hero-copy">Capture the day, choose what matters, and keep your momentum visible from the first task to the last.</p>
+        <div class="hero-tags" aria-label="FocusList highlights">
+          <span>Priorities</span>
+          <span>Progress</span>
+          <span>Momentum</span>
+        </div>
       </div>
 
       <div class="today-card" aria-label="Today summary">
-        <span id="todayDate">Today</span>
-        <strong id="progressText">0% done</strong>
+        <div>
+          <span id="todayDate">Today</span>
+          <strong id="progressText">0% done</strong>
+        </div>
         <div class="progress-track" aria-hidden="true">
           <span id="progressBar"></span>
         </div>
+        <p id="progressHint">Add a task to begin.</p>
       </div>
     </section>
-  <section class="todo-panel" aria-label="To-do list">
+
+    <section class="todo-panel" aria-label="To-do list">
+      <div class="panel-header">
+        <div>
+          <p class="section-kicker">Today</p>
+          <h2>Task List</h2>
+        </div>
+        <span class="status-pill" id="statusPill">No tasks</span>
+      </div>
+
       <form class="task-form" id="taskForm">
         <label class="sr-only" for="taskInput">Task name</label>
-        <input id="taskInput" type="text" placeholder="Add a task" maxlength="90" autocomplete="off" required>
+        <input id="taskInput" type="text" placeholder="What needs attention?" maxlength="90" autocomplete="off" required>
 
         <label class="sr-only" for="priorityInput">Priority</label>
         <select id="priorityInput" aria-label="Task priority">
-          <option value="Normal">Normal</option>
           <option value="High">High</option>
+          <option value="Normal" selected>Normal</option>
           <option value="Low">Low</option>
         </select>
 
-        <button class="primary-btn" type="submit">Add Task</button>
+        <button class="primary-btn" type="submit" aria-label="Add task">
+          <span aria-hidden="true">+</span>
+          Add
+        </button>
       </form>
 
       <div class="stats-grid" aria-label="Task statistics">
@@ -71,15 +99,93 @@
       <ul class="task-list" id="taskList" aria-live="polite"></ul>
 
       <div class="empty-state" id="emptyState">
-           <span>OK</span>
-     <h2>No tasks yet</h2>
+        <span aria-hidden="true">+</span>
+        <h2>No tasks yet</h2>
         <p>Add your first task and start building momentum.</p>
+        <button class="empty-cta" id="emptyCta" type="button">+ Add your first task</button>
       </div>
-  
-    </section></main>
+    </section>
+  </main>
+
+  <section class="info-section">
+    <div class="info-content">
+      <h2>FocusList - Simple To-Do List App</h2>
+      <p>
+        FocusList is a free to-do list app for organizing daily tasks,
+        choosing priorities, and tracking progress without visual clutter.
+      </p>
+
+      <h2 id="features">FocusList Features</h2>
+      <ul>
+        <li>Add, edit, complete, and delete daily tasks.</li>
+        <li>Set high, normal, or low priority for every item.</li>
+        <li>Filter active and completed tasks.</li>
+        <li>Track total progress at a glance.</li>
+        <li>Use FocusList on desktop and mobile devices.</li>
+      </ul>
+
+      <h2 id="howItWorks">How to Use FocusList</h2>
+      <ol>
+        <li>Enter a task in the task box.</li>
+        <li>Pick a priority and click <strong>Add</strong>.</li>
+        <li>Complete your task when you finish it.</li>
+        <li>Use the filters to focus your task view.</li>
+      </ol>
+
+      <div class="faq" id="faq">
+        <h2>Frequently Asked Questions</h2>
+
+        <details>
+          <summary>What is FocusList?</summary>
+          <p>
+            FocusList is a simple to-do list and task management app
+            designed to help you organize your daily tasks.
+          </p>
+        </details>
+
+        <details>
+          <summary>Is FocusList free?</summary>
+          <p>Yes. FocusList is free to use.</p>
+        </details>
+
+        <details>
+          <summary>Can I use FocusList on my phone?</summary>
+          <p>
+            Yes. FocusList is designed to work on both desktop and
+            mobile screens.
+          </p>
+        </details>
+
+        <details>
+          <summary>Why should I use a to-do list?</summary>
+          <p>
+            A to-do list can help you organize tasks, keep track of
+            progress, and stay focused on your priorities.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>FocusList</strong> - Simple daily task management</p>
+    <div class="footer-links" aria-label="Footer links">
+      <a href="#privacy">Privacy</a>
+      <a href="#about">About</a>
+    </div>
+  </footer>
+
+  <section class="mini-info" aria-label="Privacy and about">
+    <article id="privacy">
+      <h2>Privacy</h2>
+      <p>Your tasks stay in this browser using local storage. FocusList does not send your task list to a server.</p>
+    </article>
+    <article id="about">
+      <h2>About</h2>
+      <p>FocusList is a lightweight daily planner made for quick capture, simple priorities, and calm progress tracking.</p>
+    </article>
+  </section>
 
   <script src="script.js"></script>
-</body>
-</html>
 </body>
 </html>
