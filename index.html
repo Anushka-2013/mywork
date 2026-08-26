@@ -1,191 +1,724 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="FocusList is a simple free to-do list and task manager for organizing daily tasks, setting priorities, and staying productive.">
-  <title>FocusList | To-Do App</title>
+
+  <meta name="description"
+    content="FocusList - a calm productivity dashboard for tasks, focus sessions, streaks, and daily progress.">
+
+  <title>FocusList - Get one thing done.</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <header class="site-header">
-    <a class="brand-link" href="#appTitle" aria-label="FocusList home">FocusList</a>
-    <nav class="site-nav" aria-label="Main navigation">
-      <a href="#features">Features</a>
-      <a href="#howItWorks">How it works</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-  </header>
 
-  <main class="app-shell">
-    <section class="hero" aria-labelledby="appTitle">
-      <div>
-        <p class="eyebrow">Daily focus board</p>
-        <h1 id="appTitle">FocusList</h1>
-        <p class="hero-copy">Capture the day, choose what matters, and keep your momentum visible from the first task to the last.</p>
-        <div class="hero-tags" aria-label="FocusList highlights">
-          <span>Priorities</span>
-          <span>Progress</span>
-          <span>Momentum</span>
-        </div>
+  <div class="app-layout">
+
+    <!-- =========================
+         SIDEBAR
+    ========================== -->
+
+    <aside class="sidebar">
+
+      <a class="brand" href="#top">
+        <span class="brand-mark">&#10003;</span>
+        <span>FocusList</span>
+      </a>
+
+      <nav class="side-nav" aria-label="Main navigation">
+
+        <a class="active" href="#today">
+          &#8962;
+          <span>Today</span>
+        </a>
+
+        <a href="#tasks">
+          &#9775;
+          <span>Tasks</span>
+        </a>
+
+        <a href="#focus">
+          &#9719;
+          <span>Focus Timer</span>
+        </a>
+
+        <a href="#stats">
+          &#9637;
+          <span>Statistics</span>
+        </a>
+
+        <a href="#challenge">
+          &#9813;
+          <span>Challenges</span>
+        </a>
+
+        <a href="#about">
+          &#8505;
+          <span>About</span>
+        </a>
+
+        <a href="#privacy">
+          &#128274;
+          <span>Privacy</span>
+        </a>
+
+        <a href="#faq">
+          &#10067;
+          <span>FAQ</span>
+        </a>
+
+      </nav>
+
+      <div class="sidebar-quote">
+        <strong>
+          Small steps<br>
+          every day lead to<br>
+          big results.
+        </strong>
+
+        <span>&#9829;</span>
       </div>
 
-      <div class="today-card" aria-label="Today summary">
-        <div>
-          <span id="todayDate">Today</span>
-          <strong id="progressText">0% done</strong>
-        </div>
-        <div class="progress-track" aria-hidden="true">
-          <span id="progressBar"></span>
-        </div>
-        <p id="progressHint">Add a task to begin.</p>
-      </div>
-    </section>
+      <div class="sidebar-bottom">
 
-    <section class="todo-panel" aria-label="To-do list">
-      <div class="panel-header">
-        <div>
-          <p class="section-kicker">Today</p>
-          <h2>Task List</h2>
-        </div>
-        <span class="status-pill" id="statusPill">No tasks</span>
-      </div>
+        <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle dark mode">
 
-      <form class="task-form" id="taskForm">
-        <label class="sr-only" for="taskInput">Task name</label>
-        <input id="taskInput" type="text" placeholder="What needs attention?" maxlength="90" autocomplete="off" required>
+          &#9788;
 
-        <label class="sr-only" for="priorityInput">Priority</label>
-        <select id="priorityInput" aria-label="Task priority">
-          <option value="High">High</option>
-          <option value="Normal" selected>Normal</option>
-          <option value="Low">Low</option>
-        </select>
+          <span>Light Mode</span>
 
-        <button class="primary-btn" type="submit" aria-label="Add task">
-          <span aria-hidden="true">+</span>
-          Add
+          <span class="toggle">
+            <i></i>
+          </span>
+
         </button>
-      </form>
 
-      <div class="stats-grid" aria-label="Task statistics">
-        <article>
-          <span id="totalCount">0</span>
-          <p>Total</p>
-        </article>
-        <article>
-          <span id="activeCount">0</span>
-          <p>Active</p>
-        </article>
-        <article>
-          <span id="doneCount">0</span>
-          <p>Done</p>
-        </article>
       </div>
 
-      <div class="toolbar">
-        <div class="filters" role="group" aria-label="Filter tasks">
-          <button class="filter-btn active" type="button" data-filter="all">All</button>
-          <button class="filter-btn" type="button" data-filter="active">Active</button>
-          <button class="filter-btn" type="button" data-filter="completed">Done</button>
+    </aside>
+
+
+    <!-- =========================
+         MAIN DASHBOARD
+    ========================== -->
+
+    <main class="main" id="top">
+
+      <!-- TOP BAR -->
+
+      <header class="topbar">
+
+        <div class="mobile-brand">
+          <span class="brand-mark">&#10003;</span>
+          <span>FocusList</span>
         </div>
-        <button class="ghost-btn" id="clearCompletedBtn" type="button">Clear Done</button>
-      </div>
 
-      <ul class="task-list" id="taskList" aria-live="polite"></ul>
+        <div class="top-actions">
 
-      <div class="empty-state" id="emptyState">
-        <span aria-hidden="true">+</span>
-        <h2>No tasks yet</h2>
-        <p>Add your first task and start building momentum.</p>
-        <button class="empty-cta" id="emptyCta" type="button">+ Add your first task</button>
-      </div>
-    </section>
-  </main>
+          <div class="mini-stat">
+            &#128293;
+            <strong id="streakCount">0</strong>
+            <span>Day Streak</span>
+          </div>
 
-  <section class="info-section">
-    <div class="info-content">
-      <h2>FocusList - Simple To-Do List App</h2>
-      <p>
-        FocusList is a free to-do list app for organizing daily tasks,
-        choosing priorities, and tracking progress without visual clutter.
-      </p>
+          <div class="mini-stat">
+            &#11088;
+            <strong id="xpCount">0</strong>
+            <span>Total XP</span>
+          </div>
 
-      <h2 id="features">FocusList Features</h2>
-      <ul>
-        <li>Add, edit, complete, and delete daily tasks.</li>
-        <li>Set high, normal, or low priority for every item.</li>
-        <li>Filter active and completed tasks.</li>
-        <li>Track total progress at a glance.</li>
-        <li>Use FocusList on desktop and mobile devices.</li>
-      </ul>
+          <button class="avatar" type="button" aria-label="Profile">
+            F
+          </button>
 
-      <h2 id="howItWorks">How to Use FocusList</h2>
-      <ol>
-        <li>Enter a task in the task box.</li>
-        <li>Pick a priority and click <strong>Add</strong>.</li>
-        <li>Complete your task when you finish it.</li>
-        <li>Use the filters to focus your task view.</li>
-      </ol>
+        </div>
 
-      <div class="faq" id="faq">
-        <h2>Frequently Asked Questions</h2>
+      </header>
 
-        <details>
-          <summary>What is FocusList?</summary>
-          <p>
-            FocusList is a simple to-do list and task management app
-            designed to help you organize your daily tasks.
+
+      <!-- =========================
+           WELCOME
+      ========================== -->
+
+      <section class="welcome" id="today">
+
+        <p class="eyebrow" id="todayDate">
+          Today
+        </p>
+
+        <h1 id="greeting"></h1>
+
+        <p>
+          What will you focus on today?
+        </p>
+
+      </section>
+
+
+      <!-- =========================
+           ADD TASK
+      ========================== -->
+
+      <section class="add-task-card" id="tasks">
+
+        <form id="taskForm" class="task-form">
+
+          <span class="plus-icon">
+            &#65291;
+          </span>
+
+          <label class="sr-only" for="taskInput">
+            Task name
+          </label>
+
+          <input id="taskInput" type="text" maxlength="90" autocomplete="off" placeholder="Add a task..." required>
+
+          <label class="sr-only" for="priorityInput">
+            Priority
+          </label>
+
+          <select id="priorityInput" aria-label="Task priority">
+
+            <option value="High">High</option>
+            <option value="Normal" selected>Normal</option>
+            <option value="Low">Low</option>
+
+          </select>
+
+          <button class="add-btn" type="submit">
+            Add Task
+          </button>
+
+        </form>
+
+      </section>
+
+
+      <!-- =========================
+           SUMMARY
+      ========================== -->
+
+      <section class="summary-grid" id="stats">
+
+        <article class="summary-card focus-summary">
+
+          <div class="summary-icon">
+            &#9678;
+          </div>
+
+          <div class="summary-content">
+
+            <span class="card-label">
+              Today's Focus
+            </span>
+
+            <strong class="focus-number">
+              <span id="doneCount">0</span>
+              /
+              <span id="totalCount">0</span>
+            </strong>
+
+            <small>
+              tasks completed
+            </small>
+
+          </div>
+
+          <p id="focusMessage">
+            Start with one small task. &#128640;
           </p>
-        </details>
 
-        <details>
-          <summary>Is FocusList free?</summary>
-          <p>Yes. FocusList is free to use.</p>
-        </details>
+        </article>
 
-        <details>
-          <summary>Can I use FocusList on my phone?</summary>
+
+        <article class="summary-card progress-summary">
+
+          <div class="progress-header">
+
+            <span class="card-label">
+              Daily Progress
+            </span>
+
+            <strong id="progressText">
+              0%
+            </strong>
+
+          </div>
+
+          <div class="progress-row">
+
+            <div class="ring" id="progressRing">
+
+              <span id="ringValue">
+                0%
+              </span>
+
+            </div>
+
+            <div>
+
+              <strong class="progress-title" id="progressTitle">
+                Ready to begin
+              </strong>
+
+              <p id="progressHint">
+                Add your first task and build momentum.
+              </p>
+
+            </div>
+
+          </div>
+
+        </article>
+
+      </section>
+
+
+      <!-- =========================
+           TASK SECTION
+      ========================== -->
+
+      <section class="tasks-section">
+
+        <div class="section-head">
+
+          <div>
+
+            <p class="eyebrow">
+              Today
+            </p>
+
+            <h2>
+              Today's Tasks
+            </h2>
+
+          </div>
+
+          <button class="sort-btn" type="button" id="sortBtn">
+
+            Sort by <strong>Priority</strong>
+
+          </button>
+
+        </div>
+
+
+        <div class="toolbar">
+
+          <div class="filters" role="group" aria-label="Filter tasks">
+
+            <button class="filter-btn active" type="button" data-filter="all">
+              All
+            </button>
+
+            <button class="filter-btn" type="button" data-filter="active">
+              Active
+            </button>
+
+            <button class="filter-btn" type="button" data-filter="completed">
+              Completed
+            </button>
+
+          </div>
+
+          <button class="clear-btn" id="clearCompletedBtn" type="button">
+            Clear Done
+          </button>
+
+        </div>
+
+
+        <ul class="task-list" id="taskList" aria-live="polite">
+        </ul>
+
+
+        <div class="empty-state" id="emptyState">
+
+          <div class="empty-icon">
+            &#65291;
+          </div>
+
+          <h3>
+            No tasks yet
+          </h3>
+
           <p>
-            Yes. FocusList is designed to work on both desktop and
-            mobile screens.
+            Add your first task and start building momentum.
           </p>
-        </details>
 
-        <details>
-          <summary>Why should I use a to-do list?</summary>
-          <p>
-            A to-do list can help you organize tasks, keep track of
-            progress, and stay focused on your priorities.
+          <button id="emptyCta" type="button">
+            + Add your first task
+          </button>
+
+        </div>
+
+      </section>
+
+
+      <!-- =========================
+           RIGHT RAIL
+      ========================== -->
+
+      <aside class="right-rail">
+
+
+        <!-- FOCUS TIMER -->
+
+        <section class="rail-card timer-card" id="focus">
+
+          <div class="rail-title">
+            <span>&#9719;</span>
+            <strong>Focus Timer</strong>
+          </div>
+
+          <div class="timer-value" id="timerDisplay">
+            25:00
+          </div>
+
+          <p id="timerStatus">
+            Ready to focus
           </p>
-        </details>
-      </div>
+
+          <div class="timer-controls">
+
+            <button id="resetTimer" type="button" aria-label="Reset timer" title="Reset timer">
+            </button>
+
+            <button id="startTimer" class="timer-start" type="button" aria-label="Start timer" title="Start timer">
+            </button>
+
+            <button id="skipTimer" type="button" aria-label="Skip minute" title="Skip minute">
+            </button>
+
+          </div>
+
+        </section>
+
+
+        <!-- LEVEL -->
+
+        <section class="rail-card level-card">
+
+          <div class="rail-title">
+
+            <span>&#9813;</span>
+
+            <strong>
+              Level
+            </strong>
+
+            <span class="level-pill" id="levelLabel">
+              Level 1
+            </span>
+
+          </div>
+
+          <div class="level-main">
+
+            <div class="level-icon">
+              &#9733;
+            </div>
+
+            <div>
+
+              <strong id="levelName">
+                Focused Starter
+              </strong>
+
+              <p>
+                <span id="levelProgress">0</span>
+                XP to next level
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="level-track">
+            <span id="levelBar"></span>
+          </div>
+
+        </section>
+
+
+        <!-- CHALLENGE -->
+
+        <section class="rail-card challenge-card" id="challenge">
+
+          <div class="rail-title">
+
+            <span>&#11088;</span>
+
+            <strong>
+              Today's Challenge
+            </strong>
+
+          </div>
+
+          <h3>
+            Complete 5 tasks today
+          </h3>
+
+          <p>
+            Reward:
+            <strong>50 XP</strong>
+          </p>
+
+          <div class="challenge-progress">
+            <span id="challengeBar"></span>
+          </div>
+
+          <div class="challenge-meta">
+
+            <span id="challengeCount">
+              0 / 5
+            </span>
+
+            <span id="challengeReward">
+              +50 XP
+            </span>
+
+          </div>
+
+        </section>
+
+
+        <!-- SHARE -->
+
+        <section class="share-card">
+
+          <strong>
+            End your day on a high note!
+          </strong>
+
+          <p>
+            Share your progress with your friends.
+          </p>
+
+          <button id="shareBtn" type="button">
+            Share My Progress
+          </button>
+
+        </section>
+
+
+        <!-- ABOUT -->
+
+        <section class="rail-card info-rail-card" id="about">
+
+          <div class="rail-title">
+            <span>&#8505;</span>
+            <strong>About FocusList</strong>
+          </div>
+
+          <h3>
+            FocusList
+          </h3>
+
+          <p>
+            FocusList is a lightweight daily planner made for
+            quick capture, simple priorities, and calm progress
+            tracking.
+          </p>
+
+        </section>
+
+
+        <!-- PRIVACY -->
+
+        <section class="rail-card info-rail-card" id="privacy">
+
+          <div class="rail-title">
+            <span>&#128274;</span>
+            <strong>Your Privacy</strong>
+          </div>
+
+          <h3>
+            Privacy
+          </h3>
+
+          <p>
+            Your tasks stay in this browser using local storage.
+            FocusList does not send your task list to a server.
+          </p>
+
+        </section>
+
+      </aside>
+
+
+      <!-- =========================
+           FAQ
+      ========================== -->
+
+      <section class="faq-section" id="faq">
+
+        <div class="faq-header">
+
+          <div class="faq-icon">
+            &#10067;
+          </div>
+
+          <div>
+
+            <p class="eyebrow">
+              Need help?
+            </p>
+
+            <h2>
+              Frequently Asked Questions
+            </h2>
+
+          </div>
+
+        </div>
+
+
+        <div class="faq-list">
+
+          <details>
+
+            <summary>
+              What is FocusList?
+            </summary>
+
+            <p>
+              FocusList is a simple daily task manager designed
+              to help you organize tasks, set priorities, and
+              track your progress.
+            </p>
+
+          </details>
+
+
+          <details>
+
+            <summary>
+              Is FocusList free?
+            </summary>
+
+            <p>
+              Yes. FocusList is free to use.
+            </p>
+
+          </details>
+
+
+          <details>
+
+            <summary>
+              Can I use FocusList on my phone?
+            </summary>
+
+            <p>
+              Yes. FocusList is responsive and works on desktop,
+              tablet, and mobile screens.
+            </p>
+
+          </details>
+
+
+          <details>
+
+            <summary>
+              Why should I use a to-do list?
+            </summary>
+
+            <p>
+              A to-do list helps you organize tasks, keep track
+              of progress, and stay focused on your priorities.
+            </p>
+
+          </details>
+
+
+          <details>
+
+            <summary>
+              Are my tasks saved?
+            </summary>
+
+            <p>
+              Yes. Your tasks are stored locally in your browser,
+              so they remain available when you return to the app
+              on the same browser.
+            </p>
+
+          </details>
+
+        </div>
+
+      </section>
+
+    </main>
+
+
+    <!-- =========================
+         TOAST
+    ========================== -->
+
+    <div class="toast" id="toast" role="status" aria-live="polite">
     </div>
-  </section>
 
-  <footer>
-    <p><strong>FocusList</strong> - Simple daily task management</p>
-    <div class="footer-links" aria-label="Footer links">
-      <a href="#privacy">Privacy</a>
-      <a href="#about">About</a>
-    </div>
-  </footer>
 
-  <section class="mini-info" aria-label="Privacy and about">
-    <article id="privacy">
-      <h2>Privacy</h2>
-      <p>Your tasks stay in this browser using local storage. FocusList does not send your task list to a server.</p>
-    </article>
-    <article id="about">
-      <h2>About</h2>
-      <p>FocusList is a lightweight daily planner made for quick capture, simple priorities, and calm progress tracking.</p>
-    </article>
-  </section>
+    <!-- =========================
+         SHARE DIALOG
+    ========================== -->
 
-  <script src="script.js"></script>
+    <dialog id="shareDialog" class="share-dialog">
+
+      <div class="share-preview" id="sharePreview">
+
+        <span>
+          FocusList
+        </span>
+
+        <h2>
+          My Focus Today
+        </h2>
+
+        <div class="share-big" id="shareBig">
+          0 tasks
+        </div>
+
+        <p id="shareDetails">
+          0% completed - 0 XP earned
+        </p>
+
+        <div class="share-streak">
+          &#128293;
+          <span id="shareStreak">0</span>
+          day streak
+        </div>
+
+      </div>
+
+      <div class="dialog-actions">
+
+        <button id="closeDialog" type="button">
+          Close
+        </button>
+
+        <button id="copyProgress" class="add-btn" type="button">
+          Copy Progress
+        </button>
+
+      </div>
+
+    </dialog>
+
+
+    <script src="script.js"></script>
+
 </body>
+
 </html>
